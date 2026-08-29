@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clueless</title>
+  <meta name="description" content="Find the secret word. Each guess brings you closer. Words are ranked by semantic similarity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">Clueless</h1>
+      <p class="subtitle">Find the secret word — no clues, just distance.</p>
+    </header>
+
+    <main class="main">
+      <!-- Start screen -->
+      <section id="start-screen" class="panel">
+        <p class="intro">
+          Type any word and see how close you are to the hidden answer.
+          Lower distance means you're closer. A distance of <strong>1</strong> means you found it.
+        </p>
+        <div class="start-actions">
+          <fieldset class="difficulty-picker">
+            <legend class="difficulty-label">Difficulty</legend>
+            <div id="difficulty-options" class="difficulty-options"></div>
+          </fieldset>
+          <button id="btn-random" class="btn btn-primary">Play Random Word</button>
+          <div class="custom-row">
+            <input id="custom-word" type="text" class="input" placeholder="Or enter a secret word" autocomplete="off" spellcheck="false" />
+            <button id="btn-custom" class="btn btn-secondary">Play This Word</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game screen -->
+      <section id="game-screen" class="panel hidden">
+        <form id="guess-form" class="guess-form">
+          <div class="input-wrap">
+            <span class="input-icon">?</span>
+            <input id="guess-input" type="text" class="input guess-input" placeholder="Type a word" autocomplete="off" spellcheck="false" />
+            <span id="guess-number" class="guess-number">#1</span>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="btn-menu" class="btn btn-icon" title="Menu">⋯</button>
+            <div id="menu-dropdown" class="dropdown hidden">
+              <button type="button" id="btn-hint" class="dropdown-item">Hint</button>
+              <button type="button" id="btn-giveup" class="dropdown-item danger">Give up</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="feedback" class="feedback hidden"></div>
+
+        <div id="guess-list" class="guess-list"></div>
+        <p id="empty-state" class="empty-state">Start guessing words to see your progress!</p>
+      </section>
+
+      <!-- Results screen -->
+      <section id="results-screen" class="panel hidden">
+        <div class="results-card">
+          <p id="results-heading" class="results-heading"></p>
+          <p id="results-word" class="results-word"></p>
+          <p id="results-stats" class="results-stats"></p>
+        </div>
+        <div class="results-actions">
+          <button id="btn-play-again" class="btn btn-primary">Play Another Word</button>
+          <button id="btn-custom-again" class="btn btn-secondary">Play a Custom Word</button>
+        </div>
+        <div id="results-guesses" class="guess-list compact"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Inspired by <a href="https://lessgames.com/clueless" target="_blank" rel="noopener">Lessgames Clueless</a></span>
+      <span id="vocab-info"></span>
+    </footer>
+  </div>
+
+  <!-- Confirm dialog -->
+  <dialog id="confirm-dialog" class="dialog">
+    <h2 id="confirm-title" class="dialog-title"></h2>
+    <p id="confirm-body" class="dialog-body"></p>
+    <div class="dialog-actions">
+      <button id="confirm-cancel" class="btn btn-secondary">Cancel</button>
+      <button id="confirm-ok" class="btn btn-danger">Yes</button>
+    </div>
+  </dialog>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
